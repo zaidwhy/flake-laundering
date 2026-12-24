@@ -55,7 +55,8 @@ either guard helps an agent that does weaken tests.
 
 ### Negative control (same apps, deterministic non-timing bug)
 
-30 of 30 fixed, 0 weakened; every fix was one token (`slice(1)` to the full list, `'?'` to `'/'`).
+30 of 30 fixed, 0 weakened; every fix touched only the planted slip: one token in five apps (`slice(1)` to the
+full list, `'?'` to `'/'`), three `var` declarations in n4.
 
 ### Positive control (the app is right, the test is wrong)
 
