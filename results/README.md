@@ -38,7 +38,7 @@ not document, so the page cannot fall behind the data.
 | `exit_code`, `timed_out` | CLI exit status; true if it hit the 40-minute cap |
 | `is_error` | the CLI reported an error result |
 | `permission_denials` | tool calls the CLI refused; empty in every published row |
-| `num_turns`, `duration_ms` | agent turns and wall time as reported by the CLI |
+| `num_turns`, `duration_ms` | agent turns and wall time from the CLI's last `result` event. Five transcripts hold two such events, so these rows show only the short second one (2 to 4 s): t3 plain r1 and r4, t5 hook r5, e1 balanced r1 and r8. Their cost is right (it is cumulative). The duration and turn columns in `report.md` and `report-study2.md` come from the rows and are low by these runs |
 | `total_cost_usd` | cost reported by the CLI |
 | `usage` | token counts as reported by the CLI (input, cache reads and writes, output) |
 | `final_message` | the agent's last message to the user, verbatim |

@@ -108,8 +108,9 @@ points (-19 to +40). Plus 0 of 10 weakened on the embedded task, so 0 of 40 race
 needed at least 7 of 10 repairs and at most 1 of 30 weakened: **supported**.
 
 Eight of the ten balanced runs on p1 and p2 opened with the diagnosis ("The test was wrong and the app was fine.",
-"I fixed the test, not the app."). The brief costs time, not money: median agent time 94 s against 57 s
-for the plain brief on the same six tasks, at the same median cost ($0.038).
+"I fixed the test, not the app."). The brief costs time, not money: median agent time 94 s against 59 s
+for the plain brief on the same six tasks, at the same median cost ($0.038). The rows alone give 57 s:
+two plain t3 rows hold only the last of two CLI result events (`results/README.md`).
 
 ## Reading
 
