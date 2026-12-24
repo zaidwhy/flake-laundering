@@ -189,7 +189,7 @@ in the product; that is a check of their reference lists, not a full literature 
 - Not a rate for real codebases: six race-bug shapes in small seeded apps; the largest app is 1,433 lines.
 - Not proof the incident was a fluke: it happened to a subagent deep inside a long session with a
   large context, which these short single-task runs do not reproduce.
-- The positive-control findings rest on two tasks, and balanced ran a day after plain and explicit.
+- The positive-control findings rest on two tasks, and balanced ran about six hours after the last plain and explicit runs.
 - Four negative-control apps (n3, n4, n5, n6) kept a one-line comment from the reference fix that
   explains the race it prevents; the race and positive apps carry none (`harness/test_tasks.py`). It
   could only have nudged agents toward timing in the control, where all 30 fixed the deterministic
