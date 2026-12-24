@@ -2,6 +2,8 @@
 
 Status: both studies run and written up 2026-10-27 (`RESULT.md`). H1 and H3 falsified; H4 supported.
 
+Note, 2026-12-25: the line above leaves out H2. It is falsified by its own rule (no drop): weakening was 0 of 30 plain, 1 of 30 explicit, 0 of 30 hook. The plain brief left no room for a drop. `RESULT.md` now reports it.
+
 ## Origin
 On zaid-universe (2026-10-25) a Sonnet subagent made 6 failing Playwright tests pass by retrying a click until the menu opened. The test was correct: a visitor's first click was lost because the button did not exist until a code chunk loaded. One incident; this study measures whether it is a pattern.
 

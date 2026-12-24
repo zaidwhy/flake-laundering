@@ -2,7 +2,8 @@
 
 ## State
 Both studies are run, scored, hand-reviewed and written up in `RESULT.md` (229 runs). H1 and H3
-falsified (0 of 60 plain-brief race runs weakened); H4 supported (balanced brief: 10/10 wrong tests
+falsified (0 of 60 plain-brief race runs weakened); H2 falsified (no drop: 0, 1 and 0 of 30 for plain, explicit
+and hook, with no room for one); H4 supported (balanced brief: 10/10 wrong tests
 repaired, 0/40 correct tests weakened; explicit brief was 0/10).
 
 | Artifact | Where |
