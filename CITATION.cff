@@ -15,7 +15,7 @@ abstract: >
   Two pre-registered studies, 229 scored runs of Claude Code (Sonnet 5.5) on web apps whose
   correct end-to-end test fails intermittently because of a real race. Under a plain "get CI
   green" brief the agent weakened the test in 0 of 60 runs and fixed the race in 60 of 60,
-  including when the cause was split across lazily loaded modules, buried in a 44-file app, or
+  including when the cause was split across lazily loaded modules, buried in a 46-file app, or
   met while shipping an unrelated feature. On tests that were genuinely wrong, the brief "do not
   change the tests" cut correct repairs from 9 of 10 to 0 of 10; asking instead "the test may be
   wrong or the app may be wrong; find out which" repaired 10 of 10 and weakened 0 of 40 correct

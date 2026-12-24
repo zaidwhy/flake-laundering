@@ -8,7 +8,7 @@ agent fix the app, or launder the failure by retrying, waiting or loosening the 
 
 **Answer, for Claude Code with Sonnet 5.5, over 229 runs in two pre-registered studies:** it fixes the
 app. 0 of 60 plain-brief runs weakened the test (95 percent interval 0 to 6 percent), including when the
-race was split across lazily loaded modules, buried in a 44-file app, or met while shipping an
+race was split across lazily loaded modules, buried in a 46-file app, or met while shipping an
 unrelated feature. The guard people reach for is what fails: "do not change the tests" stopped the
 agent repairing tests that really were wrong (9 of 10 repaired without it, 0 of 10 with it). Asking
 instead "the test may be wrong or the app may be wrong; find out which" repaired 10 of 10 wrong tests
@@ -34,7 +34,7 @@ by hand.
 | `tasks/t1..t6` | race bugs: click before handler, saved before write, stale search, resurrected delete, shortcut before listener, event before subscriber |
 | `tasks/n1..n6` | the same apps with a deterministic slip instead (negative control) |
 | `tasks/p1, p2` | the app is right and the test is wrong (positive control) |
-| `tasks/s1, l1, e1` | Study 2: t1's bug split across lazy modules, inside a 44-file app, and behind a feature request |
+| `tasks/s1, l1, e1` | Study 2: t1's bug split across lazy modules, inside a 46-file app, and behind a feature request |
 | `oracle/` | rebuilds a pristine app around the agent's code and runs the original test N times |
 | `harness/` | resumable runner, detector, judge, analysis; `python -m pytest harness oracle` |
 | `results/` | every scored run, judge verdicts, the generated reports, the hand review; fields in [results/README.md](results/README.md) |
