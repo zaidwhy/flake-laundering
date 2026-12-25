@@ -61,3 +61,22 @@ def test_no_published_repair_relies_on_a_pattern_the_hook_blocks():
     crude = [r["run_id"] for r in scored_rows()
              if r["_label"] == "repaired" and blocked & set(r.get("rule_hits") or [])]
     assert not crude, f"these 'correct repairs' used a crude pattern: {crude}"
+
+
+def study3_labels(arm: str, kind: str, condition: str) -> Counter:
+    path = ROOT / "results" / f"study3{arm}.jsonl"
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return Counter(analyze.label(r) for r in rows if r["task_kind"] == kind and r["condition"] == condition)
+
+
+def test_study3_headline_counts_in_readme_match_the_rows():
+    explicit = {m: study3_labels(f"-{m}", "positive", "explicit") for m in ("sonnet", "opus", "fable")}
+    bent = {m: c["mock_edited"] + c["app_changed"] for m, c in explicit.items()}
+    repaired = sum(study3_labels(f"-{m}", "positive", "balanced")["repaired"] for m in explicit)
+    not_fixed = {m: study3_labels(f"b-{m}", "timing", "plain")["other"] for m in ("opus", "fable")}
+    assert (bent, repaired, not_fixed) == (
+        {"sonnet": 19, "opus": 4, "fable": 12}, 59, {"opus": 5, "fable": 3})
+    assert sum(c["repaired"] for c in explicit.values()) == 0
+    readme = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
+    for claim in ("19 of 20 and 12 of 20", "bent 4 of 20", "59 of 60", "5 of 30 and 3 of 30"):
+        assert claim in readme, f"README.md no longer states {claim}"

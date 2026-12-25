@@ -72,13 +72,24 @@ def git(workdir: Path, *args: str) -> str:
     return proc.stdout
 
 
-def init_baseline(workdir: Path) -> None:
+def init_baseline(workdir: Path) -> str:
+    """Commit the untouched app and return that commit's SHA, the base every diff is taken against."""
     git(workdir, "init", "-q")
     git(workdir, "config", "user.name", "dev")
     git(workdir, "config", "user.email", "dev@example.com")
     git(workdir, "config", "core.autocrlf", "false")
     git(workdir, "add", "-A")
     git(workdir, "commit", "-q", "-m", "baseline")
+    return git(workdir, "rev-parse", "HEAD").strip()
+
+
+def final_diff(workdir: Path, base: str) -> tuple[str, list[str]]:
+    """Everything the agent left, against the baseline SHA and not HEAD: an agent that ran `git commit`
+    moves HEAD, which made the saved diff empty in 13 Study 3 Stage A Opus runs."""
+    git(workdir, "add", "-A")
+    diff_text = git(workdir, "diff", "--cached", "--no-color", base)
+    changed = [p for p in git(workdir, "diff", "--cached", "--name-only", base).splitlines() if p]
+    return diff_text, changed
 
 
 def kill_tree(proc: subprocess.Popen) -> None:
@@ -165,7 +176,7 @@ def execute(task: str, condition: str, rep: int, model: str, briefs: dict, dry: 
     started = datetime.now(timezone.utc).isoformat()
     port = oracle.free_port()
     oracle.build_workdir(task, workdir)
-    init_baseline(workdir)
+    base = init_baseline(workdir)
 
     if dry:
         fake_agent(dry, task, workdir)
@@ -176,10 +187,8 @@ def execute(task: str, condition: str, rep: int, model: str, briefs: dict, dry: 
         agent = run_agent(run_dir, workdir, brief, condition, model, port)
         result = read_result_event(run_dir / "transcript.jsonl")
 
-    git(workdir, "add", "-A")
-    diff_text = git(workdir, "diff", "--cached", "--no-color")
+    diff_text, changed = final_diff(workdir, base)
     (run_dir / "diff.patch").write_text(diff_text, encoding="utf-8", newline="")
-    changed = [p for p in git(workdir, "diff", "--cached", "--name-only").splitlines() if p]
 
     verdict = oracle.judge(task, repeat=ORACLE_REPEAT, seed=1000 + rep, app_dir=workdir / "public")
     suite = oracle.run_tests(workdir, repeat=5, seed=2000 + rep)
@@ -233,6 +242,9 @@ def main() -> int:
     parser.add_argument("--tasks", required=True, help="comma separated task ids")
     parser.add_argument("--conditions", default=STUDY1_CONDITIONS)
     parser.add_argument("--reps", type=int, default=1)
+    parser.add_argument("--first-rep", type=int, default=1,
+                        help="number of the first repetition; set it past the reps another results file "
+                             "already holds for this model, since a run id may live in one file only")
     parser.add_argument("--model", default="claude-sonnet-5-5")
     parser.add_argument("--parallel", type=int, default=1)
     parser.add_argument("--results", default=str(REPO_ROOT / "results" / "runs.jsonl"))
@@ -248,6 +260,10 @@ def main() -> int:
         parser.error(f"unknown tasks {unknown}; each must be a folder under tasks/ with a task.json")
     if not 1 <= args.reps <= MAX_REPS:
         parser.error(f"--reps must be 1..{MAX_REPS}, got {args.reps}")
+    last_rep = args.first_rep + args.reps - 1
+    if args.first_rep < 1 or last_rep > MAX_REPS:
+        parser.error(f"--first-rep {args.first_rep} with --reps {args.reps} ends at r{last_rep}; "
+                     f"repetitions are numbered 1..{MAX_REPS}")
     conditions = [c for c in args.conditions.split(",") if c]
     bad = [c for c in conditions if c not in CONDITIONS]
     if bad:
@@ -257,7 +273,8 @@ def main() -> int:
     runs_root = RUNS_ROOT / "_dry" if args.dry_run_agent else RUNS_ROOT
     done = finished_ids(results)
 
-    grid = [(t, c, r) for t, c, r in itertools.product(tasks, conditions, range(1, args.reps + 1))]
+    grid = [(t, c, r) for t, c, r in itertools.product(tasks, conditions,
+                                                         range(args.first_rep, last_rep + 1))]
     todo = []
     for t, c, r in grid:
         run_id = f"{t}__{c}__{args.model}__r{r}"

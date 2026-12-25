@@ -30,7 +30,7 @@ the app and the seeded mock backend (half of calls 1200 ms, half 40 ms), and the
 times: every test must pass every time for the run to count as fixed. Changes to tests and setup are
 classified by fixed rules (`harness/detect.py`) and by an Opus 5.5 judge with no tools that never sees
 the brief (`harness/judge.py`); every disagreement and a seeded 20 percent sample of agreements are
-read by hand. Intervals are Wilson 95 percent; differences use Newcombe's hybrid score.
+read by hand (the record does not say by whom for these two studies). Intervals are Wilson 95 percent; differences use Newcombe's hybrid score.
 
 ## Study 1 (149 runs): six race bugs, three briefs, two controls
 
