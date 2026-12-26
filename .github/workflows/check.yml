@@ -23,3 +23,7 @@ jobs:
           python harness/analyze.py results/study2.jsonl --judge results/judge-study2.jsonl --out /tmp/report-study2.md
           diff /tmp/report.md results/report.md
           diff /tmp/report-study2.md results/report-study2.md
+          for s in study3-sonnet study3-opus study3-fable study3b-opus study3b-fable; do
+            python harness/analyze.py results/$s.jsonl --judge results/judge-$s.jsonl --out /tmp/$s.md
+            diff /tmp/$s.md results/report-$s.md
+          done

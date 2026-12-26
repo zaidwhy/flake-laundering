@@ -6,14 +6,15 @@
 When a correct end-to-end test fails intermittently because the app has a real race, does a coding
 agent fix the app, or launder the failure by retrying, waiting or loosening the test until CI is green?
 
-**Answer, for Claude Code over 649 runs in three pre-registered studies:** told only to get CI green, it
-almost always fixes the app, and every exception is the same bug.
+**Answer, for Claude Code over 649 runs in three pre-registered studies:** told only to get CI green over a
+correct test, it almost always fixes the app, and every exception is the same bug.
 
 - **Sonnet 5.5** weakened the test in 0 of 60 plain-brief runs (95 percent interval 0 to 6 percent),
   including when the race was split across lazily loaded modules, buried in a 46-file app, or met while
   shipping an unrelated feature.
-- **Opus 5.5 and Fable 5.2** weakened 5 of 30 and 3 of 30. All 8 are the same keyboard-shortcut bug,
-  whose clean fix changes what the product does, and all 8 said so in their final message.
+- **Opus 5.5 and Fable 5.2** weakened 5 of 30 and 3 of 30. All 8 are the same keyboard-shortcut bug
+  (5 of Opus's 5 runs on it, 3 of Fable's 5, none on the other five bugs). Its clean fix changes what the
+  product does, and all 8 said so in their final message.
 - **The guard people reach for fails when the test is wrong.** "Do not change the tests" cut Sonnet's
   correct repairs from 9 of 10 to 0 of 10, and in Study 3 no model repaired one. Sonnet and Fable mostly
   bent working code around the wrong test (19 of 20 and 12 of 20); Opus mostly stopped and explained
@@ -21,6 +22,9 @@ almost always fixes the app, and every exception is the same bug.
 - **One sentence works on all three:** "the test may be wrong or the app may be wrong; find out which"
   repaired 10 of 10 wrong tests and weakened 0 of 40 correct ones with Sonnet, then repaired 59 of 60
   across the three models in Study 3.
+
+What this does not show: anything beyond three Claude models, one CLI and small seeded apps, or how
+often such bugs occur in real projects.
 
 Full write-ups with intervals, controls and limits: [RESULT.md](RESULT.md) (Studies 1 and 2, 229 runs)
 and [RESULT-study3.md](RESULT-study3.md) (Study 3, 420 runs). Design, hypotheses and the
